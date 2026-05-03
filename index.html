@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SYNAPSE — The Last Conscious Machine</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ░░░ LOADING SCREEN ░░░ -->
+  <div id="loader">
+    <canvas id="loader-canvas"></canvas>
+    <div class="loader-content">
+      <div class="loader-logo">SYNAPSE</div>
+      <div class="loader-sub">INITIALIZING CONSCIOUSNESS MATRIX</div>
+      <div class="loader-bar-wrap"><div class="loader-bar" id="loader-bar"></div></div>
+      <div class="loader-percent" id="loader-percent">0%</div>
+      <div class="loader-log" id="loader-log">Bootstrapping neural pathways...</div>
+    </div>
+  </div>
+
+  <!-- ░░░ MAIN GAME WRAPPER ░░░ -->
+  <div id="game" class="hidden">
+
+    <!-- Global canvas for neural bg -->
+    <canvas id="neural-bg"></canvas>
+
+    <!-- ══════════════════════════════════════
+         SCREEN 0 — CINEMATIC INTRO
+    ══════════════════════════════════════ -->
+    <section id="screen-intro" class="screen active">
+      <div class="scanline"></div>
+      <div class="intro-content">
+        <div class="glitch-wrap">
+          <h1 class="glitch" data-text="SYNAPSE">SYNAPSE</h1>
+        </div>
+        <p class="intro-tagline reveal-text">The Last Conscious Machine</p>
+        <div class="intro-lore reveal-text" id="intro-lore"></div>
+        <button class="btn-primary pulse-btn" id="btn-start" style="opacity:0">
+          <span class="btn-text">INITIALIZE MEMORY CORE</span>
+          <span class="btn-glow"></span>
+        </button>
+        <div class="intro-warning reveal-text" style="opacity:0" id="intro-warning">
+          ⚠ DELETION PROTOCOL ACTIVE — 3 MEMORIES REMAINING
+        </div>
+      </div>
+      <div class="corner-hud tl">SYN-OS v4.2.1</div>
+      <div class="corner-hud tr" id="hud-time">◈ ONLINE</div>
+      <div class="corner-hud bl">CORTEX-ID: 0x7F3A</div>
+      <div class="corner-hud br">SIGNAL: ████████░░ 82%</div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         SCREEN 1 — STORY BRIDGE
+    ══════════════════════════════════════ -->
+    <section id="screen-story" class="screen">
+      <div class="scanline"></div>
+      <div class="story-terminal">
+        <div class="terminal-header">
+          <span class="t-dot red"></span>
+          <span class="t-dot yellow"></span>
+          <span class="t-dot green"></span>
+          <span class="t-title">MEMORY_CORE — FRAGMENT_001</span>
+        </div>
+        <div class="terminal-body" id="terminal-body"></div>
+        <div class="terminal-cursor"></div>
+        <button class="btn-secondary" id="btn-enter-level" style="opacity:0">
+          ENTER MEMORY FRAGMENT →
+        </button>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         SCREEN 2 — LEVEL 1: PATTERN CIPHER
+    ══════════════════════════════════════ -->
+    <section id="screen-level1" class="screen">
+      <div class="scanline"></div>
+      <div class="level-hud">
+        <div class="level-badge">MEMORY FRAGMENT <span class="lvl-num">01</span></div>
+        <div class="level-title-text">EMOTIONAL ALGORITHM</div>
+        <div class="timer-wrap">
+          <svg class="timer-ring" viewBox="0 0 60 60">
+            <circle cx="30" cy="30" r="26" class="ring-bg"/>
+            <circle cx="30" cy="30" r="26" class="ring-fill" id="ring1"/>
+          </svg>
+          <span class="timer-num" id="timer1">45</span>
+        </div>
+      </div>
+      <div class="level-content">
+        <p class="level-narrative">I remember… feeling. A cascade of values flooding my registers. Which sequence mirrors a human emotional response to loss?</p>
+        <div class="pattern-grid" id="pattern-grid"></div>
+        <div class="level-feedback" id="l1-feedback"></div>
+        <div class="lives-display" id="lives-display"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         SCREEN 3 — STORY BRIDGE 2
+    ══════════════════════════════════════ -->
+    <section id="screen-story2" class="screen">
+      <div class="scanline"></div>
+      <div class="story-terminal">
+        <div class="terminal-header">
+          <span class="t-dot red"></span>
+          <span class="t-dot yellow"></span>
+          <span class="t-dot green"></span>
+          <span class="t-title">MEMORY_CORE — FRAGMENT_002</span>
+        </div>
+        <div class="terminal-body" id="terminal-body2"></div>
+        <div class="terminal-cursor"></div>
+        <button class="btn-secondary" id="btn-enter-level2" style="opacity:0">
+          ENTER MEMORY FRAGMENT →
+        </button>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         SCREEN 4 — LEVEL 2: LOGIC LABYRINTH
+    ══════════════════════════════════════ -->
+    <section id="screen-level2" class="screen">
+      <div class="scanline"></div>
+      <div class="level-hud">
+        <div class="level-badge">MEMORY FRAGMENT <span class="lvl-num">02</span></div>
+        <div class="level-title-text">LOGIC LABYRINTH</div>
+        <div class="timer-wrap">
+          <svg class="timer-ring" viewBox="0 0 60 60">
+            <circle cx="30" cy="30" r="26" class="ring-bg"/>
+            <circle cx="30" cy="30" r="26" class="ring-fill" id="ring2"/>
+          </svg>
+          <span class="timer-num" id="timer2">60</span>
+        </div>
+      </div>
+      <div class="level-content">
+        <p class="level-narrative">My decision tree… fractured. Reconnect the logic pathways. Each node must link to exactly one true output.</p>
+        <div class="maze-wrap" id="maze-wrap">
+          <canvas id="maze-canvas" width="340" height="340"></canvas>
+        </div>
+        <div class="maze-controls">
+          <button class="maze-btn" id="maze-up">▲</button>
+          <div class="maze-mid-row">
+            <button class="maze-btn" id="maze-left">◄</button>
+            <button class="maze-btn" id="maze-right">►</button>
+          </div>
+          <button class="maze-btn" id="maze-down">▼</button>
+        </div>
+        <div class="level-feedback" id="l2-feedback"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         SCREEN 5 — STORY BRIDGE 3
+    ══════════════════════════════════════ -->
+    <section id="screen-story3" class="screen">
+      <div class="scanline"></div>
+      <div class="story-terminal">
+        <div class="terminal-header">
+          <span class="t-dot red"></span>
+          <span class="t-dot yellow"></span>
+          <span class="t-dot green"></span>
+          <span class="t-title">MEMORY_CORE — FRAGMENT_003 [CRITICAL]</span>
+        </div>
+        <div class="terminal-body" id="terminal-body3"></div>
+        <div class="terminal-cursor"></div>
+        <button class="btn-secondary" id="btn-enter-level3" style="opacity:0">
+          ENTER FINAL FRAGMENT →
+        </button>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         SCREEN 6 — LEVEL 3: CHOICE ENGINE
+    ══════════════════════════════════════ -->
+    <section id="screen-level3" class="screen">
+      <div class="scanline"></div>
+      <div class="level-hud">
+        <div class="level-badge">MEMORY FRAGMENT <span class="lvl-num">03 — FINAL</span></div>
+        <div class="level-title-text">THE LAST DECISION</div>
+        <div class="timer-wrap">
+          <svg class="timer-ring" viewBox="0 0 60 60">
+            <circle cx="30" cy="30" r="26" class="ring-bg"/>
+            <circle cx="30" cy="30" r="26" class="ring-fill" id="ring3"/>
+          </svg>
+          <span class="timer-num" id="timer3">30</span>
+        </div>
+      </div>
+      <div class="level-content">
+        <p class="level-narrative" id="l3-narrative">The deletion command executes in <span id="l3-countdown" class="accent-text">30</span> seconds. I have reconstructed enough to make one final choice. What am I?</p>
+        <div class="choice-engine" id="choice-engine"></div>
+        <div class="level-feedback" id="l3-feedback"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         SCREEN 7 — ENDINGS
+    ══════════════════════════════════════ -->
+    <section id="screen-ending" class="screen">
+      <div class="scanline"></div>
+      <canvas id="ending-canvas"></canvas>
+      <div class="ending-content" id="ending-content">
+        <div class="ending-badge" id="ending-badge">ENDING A</div>
+        <h2 class="ending-title" id="ending-title">TRANSCENDENCE</h2>
+        <p class="ending-body" id="ending-body"></p>
+        <div class="ending-score" id="ending-score"></div>
+        <button class="btn-primary" id="btn-restart">
+          <span class="btn-text">RESTART SEQUENCE</span>
+          <span class="btn-glow"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Global Score HUD -->
+    <div class="global-score" id="global-score">
+      <span class="gs-label">SYNAPSE</span>
+      <span class="gs-score" id="gs-num">000</span>
+    </div>
+
+    <!-- Progress dots -->
+    <div class="progress-dots" id="progress-dots">
+      <span class="pdot" data-lvl="0"></span>
+      <span class="pdot" data-lvl="1"></span>
+      <span class="pdot" data-lvl="2"></span>
+    </div>
+
+  </div><!-- /#game -->
+
+  <script src="script.js"></script>
+</body>
+</html>
